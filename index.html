@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pramaan claim evidence prototype</title>
+<meta name="description" content="Pramaan prototype for reconstructing disaster crop claim evidence. Sample records are simulated.">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Martel:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f2;--card:#fff;--ink:#102b3a;--mute:#405762;--line:#a9bbb4;--water:#087aa5;--crop:#18713f;--red:#ad3026;--amber:#805000;--shadow:0 8px 28px #102b3a14;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#101b25;--card:#192b38;--ink:#f1f6f3;--mute:#c0cdd2;--line:#526773;--water:#56c2ed;--crop:#80d89d;--red:#ff9184;--amber:#ffd078;--shadow:0 8px 28px #0005;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Hind,sans-serif}
+main{max-width:1220px;margin:auto;padding:28px 22px 48px}
+h1,h2{font-family:Martel,serif;line-height:1.3;margin:0 0 6px}h1{font-size:2.2rem;letter-spacing:-.03em}h2{font-size:1.1rem}
+p{margin:4px 0}.mute{color:var(--mute);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0;box-shadow:var(--shadow)}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 12px;max-width:100%}
+button{cursor:pointer;font-weight:600}button[aria-pressed=true]{background:#123f51;color:#fff;border-color:#123f51}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--ink);font-size:11px}
+ul{list-style:none;padding:0;margin:8px 0}li{border-top:1px solid var(--line);padding:8px 0}
+.ok{color:var(--crop)}.no{color:var(--red)}.part{color:var(--amber)}
+.stamp{font-family:Martel,serif;font-size:1.4rem;border:4px double;border-radius:6px;padding:6px 14px;display:inline-block;transform:rotate(-2deg)}
+code{font-size:.75rem;overflow-wrap:anywhere;color:var(--mute)}
+.mast{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{display:flex;align-items:center;gap:14px}.mark{width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:linear-gradient(145deg,#176d5c,#13394c);display:grid;place-items:center;box-shadow:0 5px 14px #12394c30;border:1px solid #ffffff35}.mark svg{width:39px;height:39px;filter:drop-shadow(0 1px 1px #092b2b50)}.kicker{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:700;color:var(--crop)}.actions{display:flex;align-items:center;gap:8px}.pill{font-size:.78rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--mute);white-space:nowrap}.intro{margin:14px 0 4px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}.claim-tabs{display:flex;gap:7px;flex-wrap:wrap}.claim-tabs button{border-radius:999px;padding:7px 13px;font-size:.88rem}.upload{font-size:.9rem;color:var(--mute)}.section-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:8px}.subtag{font-size:.75rem;color:var(--mute);padding:3px 8px;border-radius:99px;background:var(--bg)}.packet-list li{padding:12px 0}.packet-list .mute{display:inline-block;margin-top:2px}.actions button{font-size:.88rem}.decision{padding:10px 12px;background:var(--bg);border-radius:8px;margin-top:10px}.hero{grid-column:1/-1}.evidence-note{background:var(--bg);border-radius:8px;padding:10px 12px;margin-top:10px}.witness-tools{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+.howto{margin:16px 0 8px;background:color-mix(in srgb,var(--crop) 10%,var(--card));border:1px solid var(--line);border-radius:10px;padding:12px 16px}.howto summary{font-weight:700;cursor:pointer;color:var(--ink)}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.step{font-size:.9rem;color:var(--ink)}.step b{color:var(--crop)}.section-help{font-size:.9rem;color:var(--mute);margin:0 0 10px}.grade-help{font-size:.88rem;color:var(--mute);margin:4px 0 12px}.line-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.86rem;color:var(--ink);margin-top:4px}.legend-item{display:flex;align-items:center;gap:5px}.swatch{width:18px;border-top:4px solid var(--crop)}.swatch.control{border-top:3px dashed var(--mute)}.swatch.event{border-top:3px solid var(--red)}.grade-key{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.grade-key div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.86rem}.grade-key b{display:block}.grade-a{color:var(--crop)}.grade-b{color:var(--amber)}.grade-c{color:var(--red)}
+@media(max-width:760px){main{padding:18px 12px 32px}.grid{grid-template-columns:1fr}.hero{grid-column:auto}.mast{display:block}.actions{margin-top:12px}.stamp{font-size:1.2rem}.steps{grid-template-columns:1fr 1fr}}
+@media print{body{background:white;color:#111}main{max-width:none;padding:0}.mast{padding-bottom:8px}.mark,.toolbar,.witness-tools,#add,#tamper,#reset,.actions button,.row button,#day{display:none!important}.grid{grid-template-columns:1fr 1fr;gap:8px}section{box-shadow:none;border-color:#bbb;padding:10px;break-inside:avoid}.packet-list li{padding:6px 0}.evidence-note{background:#f3f3f3}.stamp{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="mast"><div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3.8 40 10v12.2c0 10.1-6.3 17.4-16 22-9.7-4.6-16-11.9-16-22V10L24 3.8Z" fill="#f4fbf5" fill-opacity=".13" stroke="#f4fbf5" stroke-width="1.7"/><path d="m14 19 10-5 10 5-10 5-10-5Z" fill="#9fe0b0"/><path d="m14 24 10 5 10-5M14 29l10 5 5-2.5" stroke="#f4fbf5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m27.5 32.2 3.1 3.1 6.2-7" stroke="#ffd47a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="kicker">Disaster claim evidence desk</div><h1>Pramaan</h1></div></div><div class="actions"><span class="pill">Prototype · sample cases</span><button id="themeToggle" type="button" aria-pressed="false">Dark mode</button><button id="print">Print packet</button></div></header>
+<div class="intro"><p>Review the evidence for a flood crop claim, see what is missing, and record the officer’s next action.</p><p class="mute">Start with a sample claim below. The browser does not query Earth Engine live: it reads a pre-generated satellite export. Sample claim details and the parcel diagram are simulated.</p></div>
+<details class="howto" open><summary>How to use Pramaan</summary><div class="steps"><div class="step"><b>1 · Pick a sample claim</b><br>Start with “Sharecropper, gap.” It shows cultivation evidence being reviewed even when land-title papers are missing.</div><div class="step"><b>2 · Read the evidence</b><br>The parcel panel shows the claimed field and flood evidence. The crop chart compares vegetation over time with nearby control land. The packet turns gaps into next steps.</div><div class="step"><b>3 · Try witness checks</b><br>Add a neighbour or village official. Relative and same-phone statements do not count as independent witnesses. “Simulate tampering” edits a record so the hash-chain check fails; reset restores the case.</div><div class="step"><b>4 · Choose an officer next step</b><br>Request evidence, send the case for field inspection, or forward it for approval. The officer retains the decision.</div></div><div class="grade-key"><div><b class="grade-a">Grade A · Evidence complete</b>All four evidence questions are supported by this prototype’s checks.</div><div><b class="grade-b">Grade B · Gaps to close</b>Every question has some evidence, but at least one is only partial.</div><div><b class="grade-c">Grade C · Needs inspection</b>At least one question has no supporting evidence yet.</div></div><p class="mute"><b>How to read grades:</b> They summarize evidence completeness only. They are not approval, eligibility, ownership, or payout decisions. A broken witness hash chain shows “Integrity failed” regardless of grade.</p><p class="mute"><b>Data note:</b> The three named sample cases and their diagram are simulated. The “Pre-generated satellite example” tab reads <code>satellite.json</code>. The file was created separately by the Earth Engine Python script; the browser does not query Earth Engine live. Live app integration is a future step. For this example parcel, Sentinel‑1 flood and control readings are unavailable, so the packet shows those gaps instead of guessing.</p></details>
+<div class="toolbar"><div class="claim-tabs" id="tabs" aria-label="Sample claims"></div><label class="upload">Load satellite example JSON <input type="file" id="file" accept="application/json,.json"></label></div>
+<span id="ferr" class="no" role="alert"></span><p id="who" class="evidence-note"></p>
+<div class="grid">
+<section><div class="section-head"><h2>Parcel and flood</h2><span class="subtag">QUESTION 1 + 3</span></div><p class="section-help">Does the claim point to the right field, and is there evidence of floodwater?</p><p id="mapNote" class="mute"></p><div id="map"></div>
+<label><span id="dateCaption">Simulated date</span> <input type="range" id="day" min="0" max="3" value="2"></label> <b id="dlabel"></b></section>
+<section><div class="section-head"><h2>Crop growth over time</h2><span class="subtag">QUESTION 2 + 4</span></div><p class="section-help">NDVI is a satellite measure of green vegetation. It helps check whether crops were growing and whether greenness fell after the flood.</p><div id="chart"></div>
+<div class="line-legend"><span class="legend-item"><i class="swatch"></i>Claim field</span><span class="legend-item"><i class="swatch control"></i>Nearby control</span><span class="legend-item"><i class="swatch event"></i>Event window</span></div><p class="mute">A gap means there was no usable clear image for that date. Demo thresholds are illustrative, not calibrated for claim decisions.</p></section>
+<section><div class="section-head"><h2>Witness statements</h2><span class="subtag">LOCAL CORROBORATION</span></div><p class="section-help">Statements are linked with hashes so edits in this demo can be detected. A hash does not prove who submitted a statement.</p><ul id="wit"></ul>
+<div class="row"><input id="wname" placeholder="Witness name" aria-label="Witness name">
+<select id="wtype" aria-label="Witness type"><option value="n">Independent neighbour</option><option value="o">Village official</option><option value="r">Relative of claimant</option><option value="d">Neighbour using claimant’s phone</option></select>
+<button id="add">Add statement</button></div>
+<div class="row witness-tools"><button id="tamper">Simulate tampering</button><button id="reset">Reset claim</button></div>
+<p id="chain" role="status"></p></section>
+<section><div class="section-head"><h2>Officer evidence packet</h2><span class="subtag">FOUR EVIDENCE QUESTIONS</span></div><p class="section-help">Each answer summarizes current evidence and gives a next step when something is missing.</p><div id="packet"></div></section>
+</div>
+</main>
+<script>
+const months=['Apr','May','Jun','Jul','Aug 1','Aug 16','Sep'];
+const control=[.18,.2,.34,.62,.72,.73,.66];
+const dates=['1 Aug','10 Aug','16 Aug','28 Aug'];
+const base=[
+{tab:'Owner, complete',name:'Sunita Jadhav',tenure:'Owner, 7/12 record available',overlap:94,ndvi:[.17,.19,.36,.64,.74,.22,.2],flood:78,w:[['Ramesh Pawar','n'],['Meena Shinde','n'],['Talathi A. Kulkarni','o']]},
+{tab:'Sharecropper, gap',name:'Bhaskar More',tenure:'Oral tenancy, no land title',overlap:88,ndvi:[.16,.18,.33,.6,.7,.28,.24],flood:64,w:[['Vijay Kale','n'],['Talathi A. Kulkarni','o']]},
+{tab:'Bare land, doubtful',name:'Claim 3 applicant',tenure:'Owner, papers lost',overlap:52,ndvi:[.17,.16,.18,.19,.2,.11,.12],flood:41,w:[['Family member','r']]}
+];
+let cur=0,claim,chain,tampered;
+const $=id=>document.getElementById(id);
+function setTheme(theme){const dark=theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';const b=$('themeToggle');if(b){b.textContent=dark?'Light mode':'Dark mode';b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Switch to light color theme':'Switch to dark color theme')}try{localStorage.setItem('pramaan-theme',dark?'dark':'light')}catch{}}
+try{setTheme(localStorage.getItem('pramaan-theme')==='dark'?'dark':'light')}catch{setTheme('light')}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inRange=(v,lo=-1,hi=1)=>v===null||(Number.isFinite(v)&&v>=lo&&v<=hi);
+async function link(name,type){const prev=chain.length?chain[chain.length-1].hash:'GENESIS';const time=new Date().toISOString();chain.push({name,type,time,prev,hash:await sha(JSON.stringify([prev,name,type,time]))})}
+let queue=Promise.resolve();
+const run=f=>queue=queue.then(f).catch(()=>{$('chain').className='no';$('chain').textContent='This action could not be completed. Reload the page and try again.'});
+function load(i){run(async()=>{cur=i;claim=base[i];chain=[];tampered=false;for(const [n,t] of claim.w)await link(n,t);await render()})}
+async function verify(){let prev='GENESIS';for(const s of chain){if(s.prev!==prev||s.hash!==await sha(JSON.stringify([prev,s.name,s.type,s.time])))return false;prev=s.hash}return true}
+const types={n:'Neighbour',o:'Village official',r:'Relative, not counted',d:'Same device as claimant, not counted'};
+function evaluate(intact){
+const n=chain.filter(s=>s.type==='n').length,o=chain.filter(s=>s.type==='o').length;
+const R=claim.real,pre=R?R.pre:claim.ndvi[4],post=R?R.post:claim.ndvi[5],cpre=R?R.cpre:control[4],cpost=R?R.cpost:control[5];
+const peak=R?(pre??0):Math.max(...claim.ndvi.slice(0,5)),known=[pre,post,cpre,cpost].every(Number.isFinite)&&pre>0&&cpre>0,loss=known?Math.max(0,Math.round(((pre-post)/pre-(cpre-cpost)/cpre)*100)):0;
+const q=[
+['Right parcel?',claim.real?1:claim.overlap>=80?2:claim.overlap>=60?1:0,claim.real?'Test boundary, not checked against cadastral records':claim.overlap+'% boundary overlap',claim.real?'Match to the cadastral parcel':'Re-capture the GPS pin from the middle of the field'],
+['Cultivated before?',R&&R.pre==null?0:peak>=.30?(n>=2&&o?2:1):0,(R&&R.pre==null?'No cloud-free pre-flood image':(R?'Pre-flood mean NDVI ':'Pre-flood peak NDVI ')+peak.toFixed(2))+', '+n+' independent neighbour(s), '+o+' official(s)',R&&R.pre==null?'Request another clear satellite date or a field inspection':peak<.30?'Satellite vegetation signal is weak: order a field inspection':n<2?'Add '+(2-n)+' independent neighbour attestation(s)':!o?'Get the village official’s statement':'Review crop history with the farmer'],
+['Hit, and when?',Number.isFinite(claim.flood)?claim.flood>=50?2:claim.flood>=20?1:0:0,Number.isFinite(claim.flood)?claim.flood+'% of parcel under water'+(R?' (Sentinel-1, '+R.window+')':' on 16 Aug'):'No usable Sentinel-1 flood estimate', 'Check flood extent on the ground'],
+['How severe?',!known||peak<.45?0:loss>=50?2:loss>=33?1:0,!known||peak<.45?'No usable crop baseline or post-flood image':loss+'% NDVI loss beyond control parcels','Request a crop-cutting survey']];
+const min=Math.min(...q.map(x=>x[1]));
+const grade=!intact?['Integrity failed','no']:min===2?['Grade A: evidence complete','ok']:min===1?['Grade B: gaps to close','part']:['Grade C: needs inspection','no'];
+return {q,grade}}
+function drawMap(){$('day').parentNode.hidden=$('dlabel').hidden=!!claim.real;
+if(claim.real){$('mapNote').textContent='Satellite preview from the imported file; no cadastral parcel boundary is included.';const m=$('map');m.textContent='';let shown=false;for(const [k,t] of [['before_img','Sentinel-2 before the event'],['flood_img','Sentinel-1 flood estimate']]){const v=String(claim.real[k]);if(!v.startsWith('data:image/png;base64,'))continue;const i=new Image();i.src=v;i.alt=t;i.style.width='100%';const p=document.createElement('p');p.textContent=t;m.append(i,p);shown=true}if(!shown){const p=document.createElement('p');p.className='mute';p.textContent='No map preview is available for this data file.';m.append(p)}else if(!claim.real.flood_img){const p=document.createElement('p');p.className='mute';p.textContent='No radar flood preview: the selected dates do not have both dry and event observations.';m.append(p)}return}$('mapNote').textContent='Schematic demo only—not to scale, not a real parcel boundary, and not satellite flood imagery.';const d=+$('day').value,f=[0,.15,1,.45][d]*claim.flood/100;$('dlabel').textContent=dates[d];
+$('map').innerHTML=`<svg viewBox="0 0 400 220" role="img" aria-label="Simulated parcel map with flood extent">
+<g fill="none" stroke="var(--line)"><path d="M0 60H400M0 165H400M90 0V220M310 0V220"/></g>
+<path d="M120 45L285 60L270 180L105 162Z" fill="var(--crop)" fill-opacity="${claim.ndvi[4]>.45?.52:.18}"/>
+<clipPath id="c"><path d="M120 45L285 60L270 180L105 162Z"/></clipPath>
+<rect clip-path="url(#c)" x="100" y="${182-137*f}" width="190" height="${137*f}" fill="var(--water)" opacity=".9"/>
+<path d="M120 45L285 60L270 180L105 162Z" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<path d="M133 58L271 70L258 167L120 151Z" fill="none" stroke="var(--ink)" stroke-dasharray="4"/>
+<text x="140" y="90">Survey 412/${cur+1}</text><text x="8" y="212">Dashed: core pixels analysed</text></svg>`}
+function drawChart(){const R=claim.real,ms=R?R.months.map(m=>String(m).slice(5,7).replace(/^0/,'')+'/'+String(m).slice(2,4)):months,fm=R?Math.max(0,R.months.indexOf(R.window.slice(0,7))):4.55,step=348/Math.max(1,ms.length-1);
+const line=(a,style)=>{let d='',on=false;a.forEach((v,i)=>{if(!Number.isFinite(v)){on=false;return}const x=35+i*step,y=180-v*200;d+=(on?'L':'M')+x+' '+y+'h.1';on=true});return `<path d="${d}" fill="none" stroke-linecap="round" ${style}/>`};
+$('chart').innerHTML=`<svg viewBox="0 0 400 205" role="img" aria-label="NDVI for this parcel against control parcels">
+${[0,.4,.8].map(v=>`<path d="M30 ${180-v*200}H390" stroke="var(--line)"/><text x="4" y="${184-v*200}">${v}</text>`).join('')}
+<path d="M${35+fm*step} 10V180" stroke="var(--red)" stroke-width="2"/>
+${line(R?R.control:control,'stroke="var(--mute)" stroke-width="2" stroke-dasharray="5"')}
+${line(claim.ndvi,'stroke="var(--crop)" stroke-width="3"')}
+${ms.map((m,i)=>`<text x="${35+i*step}" y="198" text-anchor="middle">${esc(m)}</text>`).join('')}</svg>`}
+async function render(){
+[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
+$('who').textContent=claim.name+'. '+claim.tenure+'.';
+drawMap();drawChart();
+const ul=$('wit');ul.textContent='';
+for(const s of chain){const li=document.createElement('li');li.textContent=s.name+' ('+types[s.type]+') ';const c=document.createElement('code');c.textContent=s.hash.slice(0,24);li.append(document.createElement('br'),c);ul.append(li)}
+const intact=await verify(),{q,grade}=evaluate(intact);
+$('chain').className=intact?'ok':'no';$('chain').textContent=intact?'Hash chain verified':'Hash chain broken: a statement was changed after signing';
+$('packet').innerHTML=`<p class="stamp ${grade[1]}">${grade[0]}</p><p class="grade-help">Evidence completeness for review only. “Supported” means the prototype’s evidence checks passed; it is not a claim approval.</p><ul class="packet-list">${q.map(x=>`<li><b class="${['no','part','ok'][x[1]]}">${['Not shown','Partial','Supported'][x[1]]}</b>: ${esc(x[0])}<br><span class="mute">${esc(x[2])}</span>${x[1]<2?'<br><span class="mute"><b>Next step:</b> '+esc(x[3])+'</span>':''}</li>`).join('')}</ul>
+<div class="evidence-note mute">The officer makes the final decision. This prototype does not decide eligibility, ownership, or payout.</div><div class="row"><button data-d="Forwarded for approval">Forward for approval</button><button data-d="More evidence requested">Request evidence</button><button data-d="Sent for field inspection">Send for inspection</button></div><p class="decision" id="dec" role="status">No officer decision recorded.</p>`;
+$('packet').querySelectorAll('[data-d]').forEach(b=>{if(!intact&&b.dataset.d==='Forwarded for approval')b.disabled=true;b.onclick=()=>$('dec').textContent='Officer decision recorded: '+b.dataset.d})}
+function addSatelliteClaim(d){
+if(!d||![d.months,d.ndvi,d.control].every(Array.isArray)||!d.months.length||d.months.length!==d.ndvi.length||d.months.length!==d.control.length||!d.months.every(m=>typeof m==='string')||typeof d.window!=='string'||!inRange(d.flood,0,100)||![d.ndvi,d.control].every(a=>a.every(v=>inRange(v)))||![d.pre,d.post,d.cpre,d.cpost].every(v=>inRange(v))||['before_img','flood_img'].some(k=>d[k]!=null&&typeof d[k]!=='string'))throw new Error('invalid satellite data');
+const c={tab:'Pre-generated satellite example',name:'Test parcel · Shirol example',tenure:'Pre-generated satellite evidence; no cadastral records connected',ndvi:d.ndvi,flood:d.flood,w:[],real:d};
+if(base[3])base[3]=c;else{base.push(c);const b=document.createElement('button');b.textContent=c.tab;b.onclick=()=>load(3);$('tabs').append(b)}
+}
+base.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.tab;b.onclick=()=>load(i);$('tabs').append(b)});
+$('day').oninput=drawMap;
+$('themeToggle').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('print').onclick=()=>window.print();
+$('file').onchange=async e=>{$('ferr').textContent='';try{const file=e.target.files[0];if(!file)throw 0;addSatelliteClaim(JSON.parse(await file.text()));load(3)}
+catch{$('ferr').textContent='Could not read that file. Choose a valid satellite example JSON export.'}};
+$('add').onclick=()=>{const n=$('wname').value.trim(),t=$('wtype').value;run(async()=>{if(!n||chain.some(s=>s.name.toLowerCase()===n.toLowerCase())){$('chain').className='no';$('chain').textContent=n?'This person has already given a statement':'Enter the witness’s name';return}await link(n,t);$('wname').value='';await render()})};
+$('tamper').onclick=()=>run(async()=>{if(!tampered&&chain[0]){chain[0].name+=' (edited)';tampered=true;await render()}});
+$('reset').onclick=()=>load(cur);
+load(1);
+fetch('satellite.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>addSatelliteClaim(d)).catch(()=>{});
+</script>
+</body>
+</html>
