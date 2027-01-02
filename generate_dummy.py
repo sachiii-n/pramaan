@@ -18,8 +18,9 @@ CONTROL_PRE, CONTROL_POST = 0.72, 0.73   # control[4], control[5] in index.html
 
 # scenario -> (grade the app should give, instructions for Gemini)
 SCENARIOS = {
-    "complete": ("A", "Owner with records. overlap 85-98. ndvi rises from about 0.17 to 0.60-0.75 at "
-                      "index 4, then falls to 0.15-0.25. flood 60-90. Two neighbours (n) and one official (o)."),
+        "complete": ("A", "Owner with records. overlap 85-98. ndvi rises from about 0.17 to 0.60-0.75 at "
+                      "index 4, then falls to 0.15-0.25. flood 60-90. Two neighbours (n) and one official (o)."
+                      " ndvi at index 4 must be at least 0.65 and at index 5 at most 0.20."),
     "sharecropper_gap": ("B", "Oral tenant, no land title. overlap 82-92. Same crop curve and heavy loss. "
                               "flood 55-80. Exactly one neighbour (n) and one official (o)."),
     "partial_flood": ("B", "Owner. overlap 85-95. Healthy crop, heavy loss. flood 25-45. "

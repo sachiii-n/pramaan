@@ -1,0 +1,170 @@
+[
+  {
+    "tab": "Claim 1 - Patil",
+    "name": "Suresh Patil",
+    "tenure": "Oral lease, 4 years",
+    "overlap": 88,
+    "ndvi": [
+      0.32,
+      0.45,
+      0.68,
+      0.72,
+      0.41,
+      0.25,
+      0.18
+    ],
+    "flood": 74,
+    "w": [
+      {
+        "name": "Ramesh Shinde",
+        "type": "n"
+      },
+      {
+        "name": "Anant Deshmukh",
+        "type": "o"
+      }
+    ],
+    "scenario": "sharecropper_gap",
+    "expected": "B"
+  },
+  {
+    "tab": "Claim 2 - Jadhav",
+    "name": "Vijay Jadhav",
+    "tenure": "Oral lease, 2 years",
+    "overlap": 91,
+    "ndvi": [
+      0.3,
+      0.43,
+      0.65,
+      0.7,
+      0.39,
+      0.22,
+      0.16
+    ],
+    "flood": 78,
+    "w": [
+      {
+        "name": "Gorakh Pawar",
+        "type": "n"
+      },
+      {
+        "name": "Kishor Kale",
+        "type": "o"
+      }
+    ],
+    "scenario": "sharecropper_gap",
+    "expected": "B"
+  },
+  {
+    "tab": "Claim 101",
+    "name": "Rajendra Patil",
+    "tenure": "Owner",
+    "overlap": 92,
+    "ndvi": [
+      0.32,
+      0.55,
+      0.78,
+      0.82,
+      0.79,
+      0.45,
+      0.21
+    ],
+    "flood": 35,
+    "w": [
+      {
+        "name": "Suresh Deshmukh",
+        "type": "n"
+      },
+      {
+        "name": "Mahesh Shinde",
+        "type": "n"
+      },
+      {
+        "name": "Sarpanch Kulkarni",
+        "type": "o"
+      }
+    ],
+    "scenario": "partial_flood",
+    "expected": "B"
+  },
+  {
+    "tab": "Claim 102",
+    "name": "Santosh Jadhav",
+    "tenure": "Owner",
+    "overlap": 88,
+    "ndvi": [
+      0.29,
+      0.52,
+      0.75,
+      0.8,
+      0.76,
+      0.41,
+      0.19
+    ],
+    "flood": 40,
+    "w": [
+      {
+        "name": "Vijay Pawar",
+        "type": "n"
+      },
+      {
+        "name": "Anil More",
+        "type": "n"
+      },
+      {
+        "name": "Gram Sevak Joshi",
+        "type": "o"
+      }
+    ],
+    "scenario": "partial_flood",
+    "expected": "B"
+  },
+  {
+    "tab": "Claim 402",
+    "name": "Kishor Shinde",
+    "tenure": "6 years",
+    "overlap": 48,
+    "ndvi": [
+      0.12,
+      0.15,
+      0.18,
+      0.14,
+      0.19,
+      0.16,
+      0.13
+    ],
+    "flood": 42,
+    "w": [
+      {
+        "name": "Suresh Shinde",
+        "type": "r"
+      }
+    ],
+    "scenario": "bare_land",
+    "expected": "C"
+  },
+  {
+    "tab": "Claim 403",
+    "name": "Aniket Jadhav",
+    "tenure": "4 years",
+    "overlap": 55,
+    "ndvi": [
+      0.1,
+      0.11,
+      0.16,
+      0.2,
+      0.17,
+      0.15,
+      0.12
+    ],
+    "flood": 38,
+    "w": [
+      {
+        "name": "Vijay Jadhav",
+        "type": "r"
+      }
+    ],
+    "scenario": "bare_land",
+    "expected": "C"
+  }
+]
