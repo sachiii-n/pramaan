@@ -10,17 +10,29 @@ From this folder, start a local web server:
 python3 -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000) in a browser. Running on localhost lets the page load the included `satellite.json` automatically. You can also open `index.html` directly and use **Load satellite example JSON** to select a JSON file.
+Open [http://localhost:8000](http://localhost:8000) in a browser. The local server lets the page load the included `dummy_claims.json` and `satellite.json` files automatically. If you open `index.html` directly, the app uses its built-in fallback claims; you can still load a satellite JSON file with the upload control.
 
 ## Try the demo
 
-1. Choose a sample claim. **Sharecropper, gap** demonstrates that cultivation evidence can be reviewed even when land-title papers are missing.
+1. Choose a claim tab. The included first two records have oral-lease tenure and demonstrate cultivation evidence review when land-title papers are missing.
 2. Review the parcel and flood panel and the crop-growth chart.
 3. In **Witness statements**, add a neighbour or village official. Relative and same-phone statements do not count as independent witnesses.
 4. Choose **Simulate tampering** to see the hash-chain integrity check fail. Choose **Reset claim** to restore the selected case.
 5. Review the four-question evidence packet and record an officer next step. **Print packet** opens the browser print dialog; the page can also be saved as a PDF there.
 
 Use **Dark mode / Light mode** in the header to change the page theme. The selection is remembered in the browser.
+
+## Sample claim data
+
+`dummy_claims.json` contains fictional claims used by the interface. `generate_dummy.py` can generate a fresh set with a Gemini API key. It writes over `dummy_claims.json` in the current folder.
+
+```sh
+pip install google-genai pydantic
+export GEMINI_API_KEY="your_api_key"
+python generate_dummy.py
+```
+
+The generator is optional; the included JSON file is enough to run the prototype. Do not put real claimant information into this generator.
 
 ## What the evidence questions mean
 
@@ -65,5 +77,7 @@ Replace the example coordinates and dates with an authorized pilot parcel and ev
 ## Project files
 
 - `index.html` — browser prototype and demo interactions.
+- `dummy_claims.json` — fictional claim records loaded by the browser.
+- `generate_dummy.py` — optional generator for fictional claim records.
 - `pramaan_gee.py` — Earth Engine export script for one parcel.
 - `satellite.json` — generated example satellite data loaded by the prototype.
